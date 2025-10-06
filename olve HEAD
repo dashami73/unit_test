@@ -1,0 +1,159 @@
+[33mcommit 9bc40e99597d2406557b66ac19debe7c778b8d43[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m, [m[1;33mtag: [m[1;33mv1.0[m[33m)[m
+Author: dashami73 <brookashami73@gmail.com>
+Date:   Sun Oct 5 20:27:21 2025 -0700
+
+    My first commit
+
+[1mdiff --git a/__init__py b/__init__py[m
+[1mnew file mode 100644[m
+[1mindex 0000000..e69de29[m
+[1mdiff --git a/__pycache__/test.cpython-310.pyc b/__pycache__/test.cpython-310.pyc[m
+[1mnew file mode 100644[m
+[1mindex 0000000..fd51179[m
+Binary files /dev/null and b/__pycache__/test.cpython-310.pyc differ
+[1mdiff --git a/__pycache__/test1.cpython-310.pyc b/__pycache__/test1.cpython-310.pyc[m
+[1mnew file mode 100644[m
+[1mindex 0000000..26be6e9[m
+Binary files /dev/null and b/__pycache__/test1.cpython-310.pyc differ
+[1mdiff --git a/__pycache__/test_str.cpython-310.pyc b/__pycache__/test_str.cpython-310.pyc[m
+[1mnew file mode 100644[m
+[1mindex 0000000..e25a84e[m
+Binary files /dev/null and b/__pycache__/test_str.cpython-310.pyc differ
+[1mdiff --git a/src/__pycache__/my_calculator.cpython-310.pyc b/src/__pycache__/my_calculator.cpython-310.pyc[m
+[1mnew file mode 100644[m
+[1mindex 0000000..663f374[m
+Binary files /dev/null and b/src/__pycache__/my_calculator.cpython-310.pyc differ
+[1mdiff --git a/src/__pycache__/my_calculator.cpython-313.pyc b/src/__pycache__/my_calculator.cpython-313.pyc[m
+[1mnew file mode 100644[m
+[1mindex 0000000..3da89df[m
+Binary files /dev/null and b/src/__pycache__/my_calculator.cpython-313.pyc differ
+[1mdiff --git a/src/my_calculator.py b/src/my_calculator.py[m
+[1mnew file mode 100644[m
+[1mindex 0000000..33d7f29[m
+[1m--- /dev/null[m
+[1m+++ b/src/my_calculator.py[m
+[36m@@ -0,0 +1,24 @@[m
+[32m+[m[32mclass Calculator:[m
+[32m+[m[32m    def __init__(self, a, b):[m
+[32m+[m[32m        self.a = a[m
+[32m+[m[32m        self.b = b[m
+[32m+[m[41m    [m
+[32m+[m[32m    def get_sum(self):[m
+[32m+[m[32m        return self.a + self.b[m
+[32m+[m[41m    [m
+[32m+[m[32m    def get_diff(self):[m
+[32m+[m[32m        return self.a - self.b[m
+[32m+[m[41m    [m
+[32m+[m[32m    def get_product(self):[m
+[32m+[m[32m        return self.a * self.b[m
+[32m+[m[41m    [m
+[32m+[m[32m    def get_quotient(self):[m
+[32m+[m[32m        '''[m
+[32m+[m[32m        if self.b == 0:[m
+[32m+[m[32m            raise ZeroDivisionError("Dividing by zero error")[m
+[32m+[m[32m        else:[m
+[32m+[m[32m            return self.a / self.b[m
+[32m+[m[32m        '''[m
+[32m+[m[32m        return self.a / self.b[m
+[32m+[m[41m     [m
+[32m+[m[41m    [m
+[1mdiff --git a/test.py b/test.py[m
+[1mnew file mode 100644[m
+[1mindex 0000000..4c3200d[m
+[1m--- /dev/null[m
+[1m+++ b/test.py[m
+[36m@@ -0,0 +1,23 @@[m
+[32m+[m[32mimport unittest[m
+[32m+[m[32mfrom src.my_calculator import Calculator[m
+[32m+[m
+[32m+[m[32mclass test_calculator(unittest.TestCase):[m
+[32m+[m[32m    def test_sum(self):[m
+[32m+[m[32m        calculation = Calculator(8,2)[m
+[32m+[m[32m        self.assertEqual(calculation.get_sum(), 10, 'The sum is wrong' )[m
+[32m+[m[41m        [m
+[32m+[m[32m    def test_diff(self):[m
+[32m+[m[32m        calculation = Calculator(8,2)[m
+[32m+[m[32m        self.assertEqual(calculation.get_diff(), 6, 'The diference is wrong' )[m
+[32m+[m[41m        [m
+[32m+[m[32m    def test_product(self):[m
+[32m+[m[32m        calculation = Calculator(8,2)[m
+[32m+[m[32m        self.assertEqual(calculation.get_product(), 16, 'The product is wrong' )[m[41m   [m
+[32m+[m
+[32m+[m[32m    def test_quotient(self):[m
+[32m+[m[32m        calculation = Calculator(8,2)[m
+[32m+[m[32m        self.assertEqual(calculation.get_quotient(), 4, 'The quotient is wrong' )[m
+[32m+[m
+[32m+[m
+[32m+[m[32mif __name__ == '__main__':[m
+[32m+[m[32m    unittest.main(verbosity=2)[m
+[1mdiff --git a/test1.py b/test1.py[m
+[1mnew file mode 100644[m
+[1mindex 0000000..fa98836[m
+[1m--- /dev/null[m
+[1m+++ b/test1.py[m
+[36m@@ -0,0 +1,38 @@[m
+[32m+[m[32mimport unittest[m
+[32m+[m[32mfrom src.my_calculator import Calculator[m
+[32m+[m
+[32m+[m[32mclass test_calculator(unittest.TestCase):[m
+[32m+[m[41m        [m
+[32m+[m[32m    def setUp(self):[m
+[32m+[m[32m        """ This method is 'setUp'"""[m
+[32m+[m[32m        self.calculation = Calculator(8,2)[m
+[32m+[m[41m        [m
+[32m+[m[32m    def test_sum(self):[m
+[32m+[m[32m        """ This method is 'sum'"""[m
+[32m+[m[32m        self.assertEqual(self.calculation.get_sum(), 10, 'The sum is wrong' )[m
+[32m+[m[41m        [m
+[32m+[m[32m    def test_diff(self):[m
+[32m+[m[32m        """ This method is 'diff'"""[m[41m        [m
+[32m+[m[32m        self.assertEqual(self.calculation.get_diff(), 6, 'The diference is wrong' )[m
+[32m+[m[41m        [m
+[32m+[m[32m    def test_product(self):[m
+[32m+[m[32m        """ This method is 'product'"""[m[41m       [m
+[32m+[m[32m        self.assertEqual(self.calculation.get_product(), 16, 'The product is wrong' )[m[41m   [m
+[32m+[m
+[32m+[m[32m    def test_quotient(self):[m
+[32m+[m[32m        """ This method is 'quotient'"""[m
+[32m+[m[32m        self.assertEqual(self.calculation.get_quotient(), 4, 'The quotient is wrong' )[m
+[32m+[m
+[32m+[m[32mimport sys[m
+[32m+[m[32mclass SkipTest(unittest.TestCase):[m
+[32m+[m[32m    @unittest.skip("Unconditionally skip test")[m
+[32m+[m[32m    def test_skip(self):[m
+[32m+[m[32m        self.fail("This test should be skipped")[m
+[32m+[m[41m    [m
+[32m+[m[32m    @unittest.skipIf(sys.version_info < (3, 13), "Required python version >= 3.12")[m
+[32m+[m[32m    def test_skipif(self):[m[41m     [m
+[32m+[m[32m        import calendar[m
+[32m+[m
+[32m+[m[32m        self.assertEqual(calendar.Month(10), calendar.OCTOBER)[m
+[32m+[m[32mif __name__ == '__main__':[m
+[32m+[m[32m    unittest.main(verbosity=2)[m
+[1mdiff --git a/test_str.py b/test_str.py[m
+[1mnew file mode 100644[m
+[1mindex 0000000..a5fc150[m
+[1m--- /dev/null[m
+[1m+++ b/test_str.py[m
+[36m@@ -0,0 +1,20 @@[m
+[32m+[m[32mimport unittest[m
+[32m+[m
+[32m+[m[32mclass test_StringMethod(unittest.TestCase):[m
+[32m+[m[41m    [m
+[32m+[m[32m    def test_upper(self):[m
+[32m+[m[32m        self.assertEqual('foo'.upper(),'FOO')[m
+[32m+[m[41m        [m
+[32m+[m[32m    def test_isupper(self):[m
+[32m+[m[32m        self.assertTrue('FOO'.isupper())[m
+[32m+[m[32m        self.assertFalse('foo'.isupper())[m
+[32m+[m[41m        [m
+[32m+[m[32m    def test_split(self):[m
+[32m+[m[32m        s = 'hello world'[m
+[32m+[m[32m        self.assertEqual(s.split(), ['hello', 'world'])[m
+[32m+[m[32m        with self.assertRaises(TypeError):[m
+[32m+[m[32m            s.split(2)[m
+[32m+[m[41m            [m
+[32m+[m
+[32m+[m[32mif __name__ =='__main__':[m
+[32m+[m[32m    unittest.main()[m
+\ No newline at end of file[m
